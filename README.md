@@ -31,9 +31,31 @@ python main.py --dataset cifar10 --num-clients 10 --participation-rate 1 --beta 
 python main.py --help
 ```
 
-Use `--dataset mnist`, `--dataset fashionmnist`, `--dataset svhn`, or `--dataset cifar10`. Use `--seed` to control data splitting, client selection, model initialization, and training randomness. Repeat a configuration with different seeds for independent runs.
+Use `--dataset mnist`, `--dataset fashionmnist`, `--dataset svhn`, or `--dataset cifar10`.
 
 The preprocessing converts images to tensors and normalizes them by dataset-specific channel statistics. The models use three convolutional stages for MNIST, Fashion-MNIST, and CIFAR-10 and four for SVHN. The entry point reports validation accuracy per round and evaluates the final global model on the official test set.
+
+## Repeat an experiment
+
+For each configuration in the main and extended experiments, run six independent repetitions with seeds `42`, `43`, `44`, `45`, `46`, and `47`. The `--seed` option controls data splitting, client selection, model initialization, and training randomness. A single run defaults to seed `42`.
+
+### Bash
+
+```bash
+for seed in 42 43 44 45 46 47; do
+    python main.py --seed "$seed"
+done
+```
+
+### PowerShell
+
+```powershell
+foreach ($seed in 42, 43, 44, 45, 46, 47) {
+    python main.py --seed $seed
+}
+```
+
+Pass the same configuration options to each run. For example, add `--rounds 500` for the 500-round default SVHN configuration.
 
 ## Validation and thresholds
 
