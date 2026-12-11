@@ -5,7 +5,7 @@ def build_model(dataset: str) -> nn.Sequential:
     if dataset == "svhn":
         input_channels, image_size = 3, 32
         channels = (32, 64, 128, 256)
-        stage_dropout, classifier_dropout = 0.4, 0.5
+        stage_dropout, classifier_dropout = 0.25, 0.3
     elif dataset in {"mnist", "fashionmnist", "cifar10"}:
         input_channels, image_size = (3, 32) if dataset == "cifar10" else (1, 28)
         channels = (32, 64, 128)
